@@ -13,24 +13,24 @@ const T = {
     hero_subtitle:'Σχεδίασε τη διαδρομή σου, υπολόγισε κόστος βενζίνης,<br>διόδια και βρες αξιοθέατα στην Ελλάδα.',
     hero_cta:'Ξεκίνα τώρα →',
     form_route:'Διαδρομή', form_from:'Από', from_ph:'Πόλη εκκίνησης...',
-    form_to:'Προς', to_ph:'Τελικός προορισμός...', form_add_stop:'+ Προσθήκη ενδιάμεσης στάσης',
+    form_to:'Προς', to_ph:'Τελικός προορισμός...', form_add_stop:'Προσθήκη στάσης',
     form_dates:'Ημερομηνίες', form_depart:'Αναχώρηση', form_return:'Επιστροφή',
-    form_settings:'Ρυθμίσεις', form_vehicle:'Τύπος οχήματος',
+    form_settings:'Όχημα & κόστη', form_vehicle:'Τύπος οχήματος',
     form_people:'Άτομα', people_ph:'π.χ. 2',
-    form_fuel_cons:'Κατανάλωση (L/100km)', fuel_cons_ph:'π.χ. 7',
-    form_fuel_price:'Τιμή βενζίνης (€/L)', fuel_price_ph:'π.χ. 1.95',
-    form_food_lbl:'Φαγητό/άτομο/στάση (€)', food_ph:'π.χ. 12',
-    form_entry_lbl:'Είσοδοι/άτομο/στάση (€)', entry_ph:'π.χ. 5',
+    form_fuel_cons:'Κατανάλωση', fuel_cons_ph:'π.χ. 7',
+    form_fuel_price:'Τιμή καυσίμου', fuel_price_ph:'π.χ. 1.95',
+    form_food_lbl:'Φαγητό ανά άτομο & στάση', food_ph:'π.χ. 12',
+    form_entry_lbl:'Είσοδοι ανά άτομο & στάση', entry_ph:'π.χ. 5',
     form_notes:'Σημειώσεις', notes_ph:'Προσωπικές σημειώσεις...',
-    v_car:'Αυτοκίνητο', v_moto:'Μοτοσυκλέτα', v_trailer:'Αυτοκίνητο με ρυμουλκό', v_truck:'Φορτηγό',
-    search_btn:'🔍 Υπολογισμός Διαδρομής',
-    res_maps:'🗺️ Άνοιγμα στο Google Maps ↗',
+    v_car:'Αυτοκίνητο', v_moto:'Μοτοσυκλέτα', v_trailer:'Με ρυμουλκό', v_truck:'Φορτηγό',
+    search_btn:'Υπολογισμός Διαδρομής',
+    res_maps:'Άνοιγμα στο Google Maps ↗',
     res_distance:'Απόσταση', res_duration:'Χρόνος', res_stops:'Στάσεις',
     res_total_cost:'Εκτιμώμενο συνολικό κόστος',
-    res_tolls_h:'🛣️ Διόδια', res_tolls_sub:'Επίλεξε αυτοκινητόδρομους που θα περάσεις · ',
+    res_tolls_h:'Διόδια', res_tolls_sub:'Επίλεξε αυτοκινητόδρομους που θα περάσεις · ',
     res_plan:'Αναλυτικό Πλάνο',
-    res_pdf_note:'💡 Τα κόστη είναι εκτιμήσεις βάσει των επιλογών σου.',
-    res_pdf_btn:'📄 Αποθήκευση ως PDF',
+    res_pdf_note:'Τα κόστη είναι εκτιμήσεις βάσει των επιλογών σου.',
+    res_pdf_btn:'Αποθήκευση ως PDF',
     leg_origin:'Αφετηρία', leg_origin_desc:'Σημείο εκκίνησης του ταξιδιού σου.',
     leg_start:'Έναρξη ταξιδιού', leg_weather:'Καιρός', leg_sights:'Αξιοθέατα',
     leg_food:'Φαγητό', leg_arrival:'Άφιξη',
@@ -41,14 +41,23 @@ const T = {
     guide_dest_ph:'π.χ. Αθήνα, Θεσσαλονίκη, Ρόδος...',
     guide_days:'Ημέρες παραμονής', guide_days_ph:'π.χ. 3',
     guide_interests:'Ενδιαφέροντα',
-    p_food:'🍽️ Φαγητό', p_sights:'🏛️ Αξιοθέατα', p_nature:'🌿 Φύση',
-    p_night:'🎉 Νυχτερινή ζωή', p_shop:'🛍️ Ψώνια', p_beach:'🏖️ Παραλία',
-    guide_btn:'🗺️ Δημιουργία Προγράμματος',
+    p_food:'Φαγητό', p_sights:'Αξιοθέατα', p_nature:'Φύση',
+    p_night:'Νυχτερινή ζωή', p_shop:'Ψώνια', p_beach:'Παραλία',
+    guide_btn:'Δημιουργία Προγράμματος',
     guide_day:'Ημέρα', guide_places:'τοποθεσίες',
     guide_no_res:'Δεν βρέθηκαν τοποθεσίες για τα επιλεγμένα ενδιαφέροντα. Δοκίμασε διαφορετικά ενδιαφέροντα ή άλλον προορισμό.',
     loading:'Υπολογισμός διαδρομής...',
     footer_copy:'© 2026 Travel Planner Greece · Τα δεδομένα διοδίων είναι εκτιμήσεις βάσει επίσημων τιμοκαταλόγων.',
     footer_privacy:'Πολιτική Απορρήτου',
+    footer_about:'Δωρεάν εργαλείο για να οργανώνεις ταξίδια στην Ελλάδα: κόστος, διόδια, πλοία, καιρός και αξιοθέατα σε ένα σημείο.',
+    footer_pages:'Σελίδες', footer_data:'Δεδομένα',
+    trust_free:'Δωρεάν', trust_signup:'Χωρίς εγγραφή', trust_ferries:'Διόδια & πλοία',
+    feat_label:'Τι περιλαμβάνει', feat_heading:'Όλο το ταξίδι σε ένα πλάνο',
+    feat_sub:'Από την πρώτη στάση μέχρι το νησί, βλέπεις τι θα κοστίσει και τι θα συναντήσεις στον δρόμο.',
+    feat_fuel_t:'Βενζίνη & διόδια', feat_fuel_d:'Υπολογίζει το κόστος καυσίμου και τα διόδια στους αυτοκινητόδρομους της διαδρομής σου.',
+    feat_ship_t:'Πλοία για τα νησιά', feat_ship_d:'Βρίσκει ακτοπλοϊκές γραμμές και συγκρίνει τους τρόπους να φτάσεις στο νησί.',
+    feat_weather_t:'Καιρός στη διαδρομή', feat_weather_d:'Δείχνει την πρόγνωση για κάθε στάση την ημέρα που ταξιδεύεις.',
+    feat_guide_t:'Αξιοθέατα & πρόγραμμα', feat_guide_d:'Προτείνει αξιοθέατα, φαγητό και πρόγραμμα ανά ημέρα για τον προορισμό σου.',
     w_clear:'Αίθριος καιρός', w_few_clouds:'Λίγα σύννεφα', w_cloudy:'Συννεφιά',
     w_fog:'Ομίχλη', w_drizzle:'Ψιλόβροχο', w_rain:'Βροχή', w_snow:'Χιόνι',
     w_showers:'Ντους βροχής', w_sleet:'Χιονόνερο', w_storm:'Καταιγίδα',
@@ -65,9 +74,9 @@ const T = {
     meta_no_dates:'Χωρίς ημερομηνίες', meta_no_notes:'Χωρίς σημειώσεις', meta_notes:'Σημειώσεις',
     cost_food:'Φαγητό', cost_entry:'Είσοδοι', stop_ph:'Ενδιάμεση στάση...', remove_stop:'Αφαίρεση',
     guide_program:'Πρόγραμμα', nav_back:'← Επιστροφή στην αρχική',
-    res_official_note:'ℹ️ Τα στοιχεία είναι κατά προσέγγιση. Για σιγουριά, έλεγξε πριν από το ταξίδι τις επίσημες σελίδες, κυρίως των ακτοπλοϊκών εταιρειών για δρομολόγια και τιμές.',
-    form_round:'Με επιστροφή (μετράει πήγαινε-έλα στο κόστος)', res_round_note:'🔁 Χιλιόμετρα, χρόνος, βενζίνη, διόδια και εισιτήρια πλοίου μετρούν πήγαινε-έλα. Το αναλυτικό πλάνο δείχνει το πήγαινε.',
-    share_btn:'🔗 Κοινοποίηση', share_copied:'✓ Ο σύνδεσμος αντιγράφηκε', share_prompt:'Αντίγραψε τον σύνδεσμο:', guide_maps:'Δες το στο Google Maps ↗',
+    res_official_note:'Τα στοιχεία είναι κατά προσέγγιση. Για σιγουριά, έλεγξε πριν από το ταξίδι τις επίσημες σελίδες, κυρίως των ακτοπλοϊκών εταιρειών για δρομολόγια και τιμές.',
+    form_round:'Πήγαινε-έλα', form_round_sub:'Μετράει και τη διαδρομή της επιστροφής στο κόστος', form_more:'Επιπλέον κόστη & σημειώσεις', form_optional:'προαιρετικά', form_swap:'Αντιστροφή διαδρομής', res_round_note:'Χιλιόμετρα, χρόνος, βενζίνη, διόδια και εισιτήρια πλοίου μετρούν πήγαινε-έλα. Το αναλυτικό πλάνο δείχνει το πήγαινε.',
+    share_btn:'Κοινοποίηση', share_copied:'✓ Ο σύνδεσμος αντιγράφηκε', share_prompt:'Αντίγραψε τον σύνδεσμο:', guide_maps:'Δες το στο Google Maps ↗',
     leg_from_port:'Από το λιμάνι', leg_to_port:'Προς το λιμάνι', leg_at_port:'Άφιξη στο λιμάνι',
     print_no_tolls:'Δεν επιλέχθηκαν διόδια, οπότε το κόστος δεν τα περιλαμβάνει.', print_tolls_total:'Σύνολο διοδίων',
     err_rate_limit:'Έγιναν πολλές αναζητήσεις σε λίγο χρόνο. Περίμενε ένα λεπτό και δοκίμασε ξανά.',
@@ -85,13 +94,13 @@ const T = {
     pick_from_list:'Δεν είμαστε σίγουροι ποιο μέρος εννοείς. Διάλεξέ το από τη λίστα προτάσεων',
     no_road_route:'Δεν βρέθηκε οδική διαδρομή. Αν ο προορισμός είναι μικρό νησί, δεν υπάρχει ακόμα στα δρομολόγια της εφαρμογής.',
     no_sea_route:'Δεν βρέθηκε ακτοπλοϊκή σύνδεση στα δρομολόγια της εφαρμογής για',
-    sea_title:'⛴️ Επίλεξε πώς θα πας', sea_ferry:'Πλοίο', sea_road:'οδικά', sea_total:'συνολικά',
+    sea_title:'Επίλεξε πώς θα πας', sea_ferry:'Πλοίο', sea_road:'οδικά', sea_total:'συνολικά',
     sea_person:'/άτομο', sea_no_price:'τιμή: δες την εταιρεία',
-    sea_many:'πολλά δρομολόγια τη μέρα', sea_daily:'περίπου καθημερινά', sea_weekly:'λίγες φορές την εβδομάδα', sea_summer:'κυρίως το καλοκαίρι', sea_offseason:'⚠️ Μπορεί να μην εκτελείται την εποχή της αναχώρησής σου', sea_schedules:'Δρομολόγια και τιμές ↗', sea_vehicle:'Εισιτήριο οχήματος, συνολικά (€) · προαιρετικό', print_vehicle:'Εισιτήριο οχήματος',
-    sea_no_cars:'⚠️ Μόνο επιβάτες, χωρίς όχημα',
+    sea_many:'πολλά δρομολόγια τη μέρα', sea_daily:'περίπου καθημερινά', sea_weekly:'λίγες φορές την εβδομάδα', sea_summer:'κυρίως το καλοκαίρι', sea_offseason:'Μπορεί να μην εκτελείται την εποχή της αναχώρησής σου', sea_schedules:'Δρομολόγια και τιμές ↗', sea_vehicle:'Εισιτήριο οχήματος, συνολικά (€) · προαιρετικό', print_vehicle:'Εισιτήριο οχήματος',
+    sea_no_cars:'Μόνο επιβάτες, χωρίς όχημα',
     sea_note:'Ώρες και τιμές είναι ενδεικτικές, χωρίς αναμονή στο λιμάνι. Το εισιτήριο οχήματος μετράει μόνο αν το συμπληρώσεις. Τα δρομολόγια αλλάζουν ανά εποχή, οπότε έλεγξέ τα πριν κλείσεις.',
     sea_tickets:'Εισιτήρια', sea_road_leg:'Οδικώς', sea_fuel:'Βενζίνη',
-    road_has_ferry:'⚠️ Η διαδρομή περιλαμβάνει πλοίο που δεν υπάρχει στα δρομολόγια της εφαρμογής, οπότε χιλιόμετρα, χρόνος και κόστος δεν είναι ακριβή.',
+    road_has_ferry:'Η διαδρομή περιλαμβάνει πλοίο που δεν υπάρχει στα δρομολόγια της εφαρμογής, οπότε χιλιόμετρα, χρόνος και κόστος δεν είναι ακριβή.',
   },
   en: {
     nav_home:'Home', nav_planner:'Route Planner', nav_guide:'Destination Guide',
@@ -101,24 +110,24 @@ const T = {
     hero_subtitle:'Plan your route, calculate fuel costs,<br>tolls and discover attractions in Greece.',
     hero_cta:'Start now →',
     form_route:'Route', form_from:'From', from_ph:'Starting city...',
-    form_to:'To', to_ph:'Final destination...', form_add_stop:'+ Add a stop',
+    form_to:'To', to_ph:'Final destination...', form_add_stop:'Add a stop',
     form_dates:'Dates', form_depart:'Departure', form_return:'Return',
-    form_settings:'Settings', form_vehicle:'Vehicle type',
+    form_settings:'Vehicle & costs', form_vehicle:'Vehicle type',
     form_people:'People', people_ph:'e.g. 2',
-    form_fuel_cons:'Consumption (L/100km)', fuel_cons_ph:'e.g. 7',
-    form_fuel_price:'Fuel price (€/L)', fuel_price_ph:'e.g. 1.95',
-    form_food_lbl:'Food/person/stop (€)', food_ph:'e.g. 12',
-    form_entry_lbl:'Entries/person/stop (€)', entry_ph:'e.g. 5',
+    form_fuel_cons:'Consumption', fuel_cons_ph:'e.g. 7',
+    form_fuel_price:'Fuel price', fuel_price_ph:'e.g. 1.95',
+    form_food_lbl:'Food per person & stop', food_ph:'e.g. 12',
+    form_entry_lbl:'Entry fees per person & stop', entry_ph:'e.g. 5',
     form_notes:'Notes', notes_ph:'Personal notes...',
-    v_car:'Car', v_moto:'Motorcycle', v_trailer:'Car with trailer', v_truck:'Truck',
-    search_btn:'🔍 Calculate Route',
-    res_maps:'🗺️ Open in Google Maps ↗',
+    v_car:'Car', v_moto:'Motorcycle', v_trailer:'With trailer', v_truck:'Truck',
+    search_btn:'Calculate Route',
+    res_maps:'Open in Google Maps ↗',
     res_distance:'Distance', res_duration:'Duration', res_stops:'Stops',
     res_total_cost:'Estimated total cost',
-    res_tolls_h:'🛣️ Tolls', res_tolls_sub:'Select highways you will pass through · ',
+    res_tolls_h:'Tolls', res_tolls_sub:'Select highways you will pass through · ',
     res_plan:'Detailed Plan',
-    res_pdf_note:'💡 Costs are estimates based on your settings.',
-    res_pdf_btn:'📄 Save as PDF',
+    res_pdf_note:'Costs are estimates based on your settings.',
+    res_pdf_btn:'Save as PDF',
     leg_origin:'Origin', leg_origin_desc:'Your trip starting point.',
     leg_start:'Journey start', leg_weather:'Weather', leg_sights:'Sights',
     leg_food:'Food', leg_arrival:'Arrival',
@@ -129,14 +138,23 @@ const T = {
     guide_dest_ph:'e.g. Athens, Thessaloniki, Rhodes...',
     guide_days:'Days of stay', guide_days_ph:'e.g. 3',
     guide_interests:'Interests',
-    p_food:'🍽️ Food', p_sights:'🏛️ Sights', p_nature:'🌿 Nature',
-    p_night:'🎉 Nightlife', p_shop:'🛍️ Shopping', p_beach:'🏖️ Beach',
-    guide_btn:'🗺️ Create Itinerary',
+    p_food:'Food', p_sights:'Sights', p_nature:'Nature',
+    p_night:'Nightlife', p_shop:'Shopping', p_beach:'Beach',
+    guide_btn:'Create Itinerary',
     guide_day:'Day', guide_places:'places',
     guide_no_res:'No places found for the selected interests. Try different interests or another destination.',
     loading:'Calculating route...',
     footer_copy:'© 2026 Travel Planner Greece · Toll data are estimates based on official price lists.',
     footer_privacy:'Privacy Policy',
+    footer_about:'A free tool for planning trips in Greece: costs, tolls, ferries, weather and sights in one place.',
+    footer_pages:'Pages', footer_data:'Data',
+    trust_free:'Free', trust_signup:'No sign-up', trust_ferries:'Tolls & ferries',
+    feat_label:'What\'s included', feat_heading:'Your whole trip in one plan',
+    feat_sub:'From the first stop to the island, see what it will cost and what you will find on the way.',
+    feat_fuel_t:'Fuel & tolls', feat_fuel_d:'Estimates fuel cost and the tolls on the motorways along your route.',
+    feat_ship_t:'Ferries to the islands', feat_ship_d:'Finds ferry lines and compares the ways to reach the island.',
+    feat_weather_t:'Weather on the way', feat_weather_d:'Shows the forecast for each stop on the day you travel.',
+    feat_guide_t:'Sights & itinerary', feat_guide_d:'Suggests sights, food and a day-by-day plan for your destination.',
     w_clear:'Clear sky', w_few_clouds:'Few clouds', w_cloudy:'Overcast',
     w_fog:'Foggy', w_drizzle:'Drizzle', w_rain:'Rain', w_snow:'Snow',
     w_showers:'Rain showers', w_sleet:'Sleet', w_storm:'Thunderstorm',
@@ -153,9 +171,9 @@ const T = {
     meta_no_dates:'No dates', meta_no_notes:'No notes', meta_notes:'Notes',
     cost_food:'Food', cost_entry:'Entries', stop_ph:'Add a stop...', remove_stop:'Remove',
     guide_program:'Itinerary', nav_back:'← Back to home',
-    res_official_note:'ℹ️ These figures are approximate. To be sure, check the official websites before you travel, especially the ferry companies for schedules and prices.',
-    form_round:'Round trip (counts there and back in the cost)', res_round_note:'🔁 Distance, time, fuel, tolls and ferry tickets count there and back. The detailed plan shows the way there.',
-    share_btn:'🔗 Share', share_copied:'✓ Link copied', share_prompt:'Copy the link:', guide_maps:'View on Google Maps ↗',
+    res_official_note:'These figures are approximate. To be sure, check the official websites before you travel, especially the ferry companies for schedules and prices.',
+    form_round:'Round trip', form_round_sub:'Adds the way back to the cost', form_more:'Extra costs & notes', form_optional:'optional', form_swap:'Swap route', res_round_note:'Distance, time, fuel, tolls and ferry tickets count there and back. The detailed plan shows the way there.',
+    share_btn:'Share', share_copied:'✓ Link copied', share_prompt:'Copy the link:', guide_maps:'View on Google Maps ↗',
     leg_from_port:'From the port', leg_to_port:'To the port', leg_at_port:'Arrival at the port',
     print_no_tolls:'No tolls selected, so the cost does not include them.', print_tolls_total:'Total tolls',
     err_rate_limit:'Too many searches in a short time. Please wait a minute and try again.',
@@ -173,13 +191,13 @@ const T = {
     pick_from_list:'We are not sure which place you mean. Please choose it from the suggestions',
     no_road_route:'No road route found. If your destination is a small island, it is not in the app\'s ferry lines yet.',
     no_sea_route:'No ferry connection in the app\'s ferry lines for',
-    sea_title:'⛴️ Choose how to get there', sea_ferry:'Ferry', sea_road:'by road', sea_total:'in total',
+    sea_title:'Choose how to get there', sea_ferry:'Ferry', sea_road:'by road', sea_total:'in total',
     sea_person:'/person', sea_no_price:'price: check the operator',
-    sea_many:'several sailings a day', sea_daily:'roughly daily', sea_weekly:'a few times a week', sea_summer:'mainly in summer', sea_offseason:'⚠️ May not run in the season of your departure', sea_schedules:'Schedules and prices ↗', sea_vehicle:'Vehicle ticket, in total (€) · optional', print_vehicle:'Vehicle ticket',
-    sea_no_cars:'⚠️ Foot passengers only, no vehicles',
+    sea_many:'several sailings a day', sea_daily:'roughly daily', sea_weekly:'a few times a week', sea_summer:'mainly in summer', sea_offseason:'May not run in the season of your departure', sea_schedules:'Schedules and prices ↗', sea_vehicle:'Vehicle ticket, in total (€) · optional', print_vehicle:'Vehicle ticket',
+    sea_no_cars:'Foot passengers only, no vehicles',
     sea_note:'Times and prices are indicative, excluding port waiting time. The vehicle ticket counts only if you enter it. Schedules change by season, so check them before booking.',
     sea_tickets:'Tickets', sea_road_leg:'By road', sea_fuel:'Fuel',
-    road_has_ferry:'⚠️ This route includes a ferry that is not in the app\'s ferry lines, so distance, time and cost are not accurate.',
+    road_has_ferry:'This route includes a ferry that is not in the app\'s ferry lines, so distance, time and cost are not accurate.',
   }
 };
 
@@ -201,6 +219,8 @@ function applyLang(lang) {
   });
   const btn = qs('langBtn');
   if (btn) btn.textContent = lang === 'el' ? 'EN' : 'ΕΛ';
+  const swap = qs('swapBtn');
+  if (swap) { swap.title = t('form_swap'); swap.setAttribute('aria-label', t('form_swap')); }
   document.documentElement.lang = lang;
   const pageTitle = document.body.dataset[lang === 'en' ? 'titleEn' : 'titleEl'];
   if (pageTitle) document.title = pageTitle;
@@ -223,7 +243,7 @@ window.toggleLang = function() {
 const state = { stopIndex: 0, renderId: 0, lastRender: null, lastGuide: null, vehicleTicket: 0 };
 
 const VEHICLE_KEYS = { "0.5": "v_moto", "1.0": "v_car", "1.4": "v_trailer", "2.0": "v_truck" };
-const VEHICLE_ICONS = { "0.5": "🏍️", "1.0": "🚗", "1.4": "🚙", "2.0": "🚛" };
+const VEHICLE_ICONS = { "0.5": "bike", "1.0": "car", "1.4": "car", "2.0": "truck" };
 
 const HIGHWAYS = [
   { id: "attiki", name: "Αττική Οδός",
@@ -564,7 +584,8 @@ async function getWeather(lat, lon, date) {
     return { maxTemp: Math.round(data.daily.temperature_2m_max[0]), minTemp: Math.round(data.daily.temperature_2m_min[0]), precipitation: data.daily.precipitation_sum[0], code: data.daily.weathercode[0] };
   } catch { return null; }
 }
-function weatherIcon(c) { if(c===0)return"☀️"; if(c<=2)return"🌤️"; if(c<=3)return"☁️"; if(c<=48)return"🌫️"; if(c<=57)return"🌦️"; if(c<=67)return"🌧️"; if(c<=77)return"❄️"; if(c<=82)return"🌧️"; if(c<=86)return"🌨️"; return"⛈️"; }
+function weatherIconName(c) { if(c===0)return"sun"; if(c<=2)return"cloudSun"; if(c<=3)return"cloud"; if(c<=48)return"fog"; if(c<=67)return"rain"; if(c<=77)return"snow"; if(c<=82)return"rain"; if(c<=86)return"snow"; return"storm"; }
+function weatherIcon(c) { return icon(weatherIconName(c)); }
 function weatherDescription(c) { if(c===0)return t('w_clear'); if(c<=2)return t('w_few_clouds'); if(c<=3)return t('w_cloudy'); if(c<=48)return t('w_fog'); if(c<=57)return t('w_drizzle'); if(c<=67)return t('w_rain'); if(c<=77)return t('w_snow'); if(c<=82)return t('w_showers'); if(c<=86)return t('w_sleet'); return t('w_storm'); }
 
 // Πρώτα οι πόλεις, μετά οι περιοχές και στο τέλος δρόμοι και καταστήματα.
@@ -661,7 +682,7 @@ function createStopRow() {
   state.stopIndex += 1;
   const wrapper = document.createElement("div");
   wrapper.className = "stop-row";
-  wrapper.innerHTML = `<div class="field" style="margin:0;"><input class="input place-input stop-input" type="text" placeholder="${t('stop_ph')}" /><div class="autocomplete-list"></div></div><button class="icon-btn" type="button" title="${t('remove_stop')}" aria-label="${t('remove_stop')}">✕</button>`;
+  wrapper.innerHTML = `<span class="igc-icon route-dot route-stop"></span><div class="field" style="margin:0;"><input class="input place-input stop-input" type="text" placeholder="${t('stop_ph')}" /><div class="autocomplete-list"></div></div><button class="icon-btn" type="button" title="${t('remove_stop')}" aria-label="${t('remove_stop')}">${icon('x')}</button>`;
   wrapper.querySelector(".icon-btn").addEventListener("click", () => wrapper.remove());
   createAutocomplete(wrapper.querySelector("input"));
   return wrapper;
@@ -755,8 +776,8 @@ function optionSummary(option) {
 
 function lineNotes(line, date) {
   const notes = [t('sea_' + line.freq)];
-  if (line.noCars) notes.push(t('sea_no_cars'));
-  if (isLineUnavailable(line, date)) notes.push(t('sea_offseason'));
+  if (line.noCars) notes.push(`<span class="note-warn">${icon('alert')} ${t('sea_no_cars')}</span>`);
+  if (isLineUnavailable(line, date)) notes.push(`<span class="note-warn">${icon('alert')} ${t('sea_offseason')}</span>`);
   return notes.join(" · ");
 }
 function lineLink(line) { return `<a class="sea-link" href="${ferryPageUrl(line, currentLang)}" target="_blank" rel="noopener">${t('sea_schedules')}</a>`; }
@@ -778,18 +799,18 @@ function renderSeaOptions(plan, date) {
   if (!box) return;
   const seaSegments = plan.map((seg, i) => ({ seg, i })).filter(x => x.seg.options);
   const hasUnknownFerry = plan.some(seg => segmentLegs(seg).some(l => l.ferry));
-  const warning = hasUnknownFerry ? `<div class="sea-warning">${t('road_has_ferry')}</div>` : "";
+  const warning = hasUnknownFerry ? `<div class="sea-warning">${icon('alert')}<span>${t('road_has_ferry')}</span></div>` : "";
   if (!seaSegments.length) { box.innerHTML = warning; return; }
 
   box.innerHTML = `${warning}<div class="sea-card">
-    <h3>${t('sea_title')}</h3>
+    <h3>${icon('ship')} ${t('sea_title')}</h3>
     ${seaSegments.map(({ seg, i }) => `
       ${seaSegments.length > 1 ? `<div class="sea-segment-title">${escapeHtml(placeName(seg.from))} → ${escapeHtml(placeName(seg.to))}</div>` : ""}
       ${seg.options.map((option, j) => {
         const { km, sec } = optionSummary(option);
         const lines = option.lines.map((l, k) => {
           const prev = option.lines[k - 1];
-          const transfer = prev && prev.to !== l.from ? `<div class="sea-option-transfer">🚗 ${t('sea_road_leg')}: ${escapeHtml(portName(prev.to))} → ${escapeHtml(portName(l.from))}</div>` : "";
+          const transfer = prev && prev.to !== l.from ? `<div class="sea-option-transfer">${icon('car')} ${t('sea_road_leg')}: ${escapeHtml(portName(prev.to))} → ${escapeHtml(portName(l.from))}</div>` : "";
           const price = l.price === null ? t('sea_no_price') : `${euro(l.price)}${t('sea_person')}`;
           return `${transfer}<div class="sea-option-line">${escapeHtml(portName(l.from))} → ${escapeHtml(portName(l.to))} · ~${formatDuration(l.hours * 3600)} · ${price}<div class="muted">${lineNotes(l, date)} · ${lineLink(l)}</div></div>`;
         }).join("");
@@ -837,7 +858,7 @@ async function renderResults({ places, plan, settings, tripInfo, scroll = true, 
   if (qs("metaDates")) qs("metaDates").textContent = dateLabel;
   if (qs("metaPeople")) qs("metaPeople").textContent = `${settings.people} ${settings.people>1?t('leg_people'):t('leg_person')}`;
   if (qs("metaVehicle")) qs("metaVehicle").textContent = t(VEHICLE_KEYS[vehicleKey]||"v_car");
-  if (qs("metaVehicleIcon")) qs("metaVehicleIcon").textContent = VEHICLE_ICONS[vehicleKey]||"🚗";
+  if (qs("metaVehicleIcon")) qs("metaVehicleIcon").innerHTML = icon(VEHICLE_ICONS[vehicleKey]||"car");
   if (qs("metaNotes")) qs("metaNotes").textContent = tripInfo.notes ? `${t('meta_notes')}: ${tripInfo.notes.slice(0,40)}${tripInfo.notes.length>40?"...":""}` : t('meta_no_notes');
   if (qs("mapsLink")) qs("mapsLink").href = buildGoogleMapsUrl(places);
   if (qs("sumDistance")) qs("sumDistance").textContent = `${totalKm.toFixed(1)} ${t('unit_km')}`;
@@ -870,7 +891,7 @@ async function renderResults({ places, plan, settings, tripInfo, scroll = true, 
       const l = leg.line;
       const ferryCard = document.createElement("div");
       ferryCard.className = "leg-card";
-      ferryCard.innerHTML = `<div class="leg-head" onclick="toggleLeg(this)"><div><h3>⛴️ ${escapeHtml(portName(l.from))} → ${escapeHtml(portName(l.to))}</h3><p>${t('sea_ferry')} • ~${formatDuration(l.hours * 3600)}</p></div><div>▾</div></div><div class="leg-body"><div class="cost-grid"><div class="cost-box"><small>${t('sea_tickets')}</small><strong>${l.price === null ? "–" : euro(l.price * settings.people)}</strong></div></div><div class="place-list"><div class="place-item"><div class="muted">${lineNotes(l, tripInfo.dateFrom)} · ${lineLink(l)}</div></div></div></div>`;
+      ferryCard.innerHTML = `<div class="leg-head" onclick="toggleLeg(this)"><div><h3>${icon('ship')} ${escapeHtml(portName(l.from))} → ${escapeHtml(portName(l.to))}</h3><p>${t('sea_ferry')} • ~${formatDuration(l.hours * 3600)}</p></div><div>▾</div></div><div class="leg-body"><div class="cost-grid"><div class="cost-box"><small>${t('sea_tickets')}</small><strong>${l.price === null ? "–" : euro(l.price * settings.people)}</strong></div></div><div class="place-list"><div class="place-item"><div class="muted">${lineNotes(l, tripInfo.dateFrom)} · ${lineLink(l)}</div></div></div></div>`;
       legsContainer.appendChild(ferryCard);
       continue;
     }
@@ -899,7 +920,7 @@ async function renderResults({ places, plan, settings, tripInfo, scroll = true, 
 
     let weatherHtml = "";
     if (weather) {
-      weatherHtml = `<div class="place-item weather-item"><strong>${t('leg_weather')} ${formatDate(weatherDate)}</strong><div class="weather-details"><span class="weather-icon">${weatherIcon(weather.code)}</span><span class="weather-desc">${weatherDescription(weather.code)}</span><span class="weather-temp"><span class="temp-max">↑${weather.maxTemp}°</span><span class="temp-min">↓${weather.minTemp}°</span></span>${weather.precipitation>0?`<span class="weather-rain">🌧 ${weather.precipitation.toFixed(1)}mm</span>`:""}</div></div>`;
+      weatherHtml = `<div class="place-item weather-item"><strong>${t('leg_weather')} ${formatDate(weatherDate)}</strong><div class="weather-details"><span class="weather-icon">${weatherIcon(weather.code)}</span><span class="weather-desc">${weatherDescription(weather.code)}</span><span class="weather-temp"><span class="temp-max">↑${weather.maxTemp}°</span><span class="temp-min">↓${weather.minTemp}°</span></span>${weather.precipitation>0?`<span class="weather-rain">${icon('droplet')} ${weather.precipitation.toFixed(1)}mm</span>`:""}</div></div>`;
     } else if (!hasForecast(weatherDate)) {
       weatherHtml = `<div class="place-item"><strong>${t('leg_weather')} ${formatDate(weatherDate)}</strong><div class="muted">${t('weather_later')}</div></div>`;
     }
@@ -976,7 +997,7 @@ function buildShareUrl() {
 async function shareTrip() {
   if (!state.lastRender) return;
   const url = buildShareUrl();
-  const btn = qs("shareBtn");
+  const btn = qs("shareBtnText");
   try {
     await navigator.clipboard.writeText(url);
     if (btn) { btn.textContent = t('share_copied'); setTimeout(() => { btn.textContent = t('share_btn'); }, 2500); }
@@ -1064,11 +1085,11 @@ async function handleSearch() {
 // ─── DESTINATION GUIDE ──────────────────────────────────────────────────────
 
 const GUIDE_CAT_ICONS = {
-  'catering.restaurant': '🍽️', 'catering.cafe': '☕', 'catering.bar': '🍻',
-  'catering.fast_food': '🍔', 'tourism.attraction': '🏛️', 'tourism.sights': '🗺️',
-  'entertainment.museum': '🏺', 'adult.nightclub': '🎉',
-  'leisure.park': '🌿', 'natural': '🌲', 'commercial.shopping_mall': '🛍️',
-  'commercial': '🛒', 'beach': '🏖️', 'natural.water': '🌊',
+  'catering.restaurant': 'utensils', 'catering.cafe': 'coffee', 'catering.bar': 'glass',
+  'catering.fast_food': 'utensils', 'tourism.attraction': 'landmark', 'tourism.sights': 'map',
+  'entertainment.museum': 'landmark', 'adult.nightclub': 'glass',
+  'leisure.park': 'leaf', 'natural': 'leaf', 'commercial.shopping_mall': 'bag',
+  'commercial': 'bag', 'beach': 'umbrella', 'natural.water': 'waves',
 };
 
 const GUIDE_CAT_LABELS = {
@@ -1080,7 +1101,7 @@ const GUIDE_CAT_LABELS = {
   'commercial': { el: 'Κατάστημα', en: 'Shop' }, 'beach': { el: 'Παραλία', en: 'Beach' }, 'natural.water': { el: 'Παραλία / Θαλάσσιο', en: 'Beach / Water' },
 };
 
-function guideCatIcon(cat) { return GUIDE_CAT_ICONS[cat] || '📍'; }
+function guideCatIcon(cat) { return icon(GUIDE_CAT_ICONS[cat] || 'pin'); }
 function guideCatLabel(cat) { return GUIDE_CAT_LABELS[cat]?.[currentLang] || ''; }
 
 // Το API δίνει τις κατηγορίες αλφαβητικά, οπότε κρατάμε την πιο συγκεκριμένη που γνωρίζουμε.
@@ -1248,6 +1269,42 @@ function updateRoundTrip() {
   renderResults({ ...last, scroll: false, keepTolls: true });
 }
 
+// Αντιστρέφει αφετηρία και προορισμό μαζί με τις συντεταγμένες τους.
+function swapRoute() {
+  const a = qs("origin"), b = qs("destination");
+  if (!a || !b) return;
+  const keys = ["name", "label", "lat", "lon"];
+  const aValue = a.value, aData = keys.map(k => a.dataset[k] || "");
+  a.value = b.value; keys.forEach(k => { a.dataset[k] = b.dataset[k] || ""; });
+  b.value = aValue; keys.forEach((k, i) => { b.dataset[k] = aData[i]; });
+}
+
+// Τα κουμπιά οχήματος γράφουν στο κρυφό πεδίο vehicleType, που διαβάζουν οι ρυθμίσεις.
+function syncVehiclePicker() {
+  const value = qs("vehicleType")?.value || "1.0";
+  document.querySelectorAll(".vehicle-opt").forEach(b => {
+    const on = b.dataset.value === value;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-checked", String(on));
+  });
+}
+
+function initFormUx() {
+  qs("swapBtn")?.addEventListener("click", swapRoute);
+  document.querySelectorAll(".vehicle-opt").forEach(b => b.addEventListener("click", () => {
+    qs("vehicleType").value = b.dataset.value;
+    syncVehiclePicker();
+  }));
+  syncVehiclePicker();
+  // Ένα κλικ οπουδήποτε στο πεδίο ανοίγει το ημερολόγιο.
+  document.querySelectorAll('.igc input[type="date"]').forEach(input => {
+    input.closest(".igc-row")?.addEventListener("click", () => { try { input.showPicker(); } catch {} });
+  });
+  // Αν υπάρχουν αποθηκευμένα προαιρετικά κόστη, τα δείχνουμε ανοιχτά.
+  const more = qs("moreOpts");
+  if (more && ["foodPerStop", "entryPerStop", "notes"].some(id => (qs(id)?.value || "").trim() !== "")) more.open = true;
+}
+
 function initApp() {
   initMenu();
   restoreSettings();
@@ -1269,6 +1326,7 @@ function initApp() {
   if (qs("results")) qs("results").style.display = "none";
   clearError();
   applySharedTrip();
+  initFormUx();
 }
 
 document.addEventListener("DOMContentLoaded", () => {

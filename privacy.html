@@ -7,7 +7,7 @@
   <meta name="description" content="Πολιτική Απορρήτου του Travel Planner Greece.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://greek-travel-planner.netlify.app/privacy">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" sizes="30px" href="business-trip.png">
   <style>
@@ -20,7 +20,8 @@
       line-height: 1.8;
     }
     .privacy-card h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: var(--font-heading);
+      letter-spacing: -0.5px;
       color: var(--navy);
       font-size: 1.8rem;
       margin-bottom: 8px;
@@ -73,7 +74,7 @@
 <!-- ── Navbar ── -->
 <nav class="navbar">
   <div class="nav-inner">
-    <div class="nav-logo"><a href="index.html" style="text-decoration:none;color:inherit;">Travel Planner <span>Greece</span></a></div>
+    <a class="nav-logo" href="index.html"><span class="logo-mark" data-icon="compass"></span>Travel Planner <span>Greece</span></a>
     <div class="nav-links" id="navLinks">
       <a href="index.html" data-i18n="nav_home">Αρχή</a>
       <a href="index.html#planner" data-i18n="nav_planner">Πλάνο Διαδρομής</a>
@@ -82,7 +83,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
       <button class="lang-btn" id="langBtn">EN</button>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span data-icon="menu"></span></button>
       <a href="index.html" class="nav-cta" data-i18n="nav_cta">Ξεκίνα →</a>
     </div>
   </div>
@@ -162,13 +163,34 @@
     <p>For any question or request about your data, you can contact us at <a href="mailto:pallaskostas675@gmail.com">pallaskostas675@gmail.com</a>.</p>
   </div>
 
-  <footer class="site-footer">
-    <p data-i18n="footer_copy">© 2026 Travel Planner Greece · Τα δεδομένα διοδίων είναι εκτιμήσεις βάσει επίσημων τιμοκαταλόγων.</p>
-    <p><a href="privacy.html" data-i18n="footer_privacy">Πολιτική Απορρήτου</a></p>
-  </footer>
-
 </div>
+
+<!-- ── Footer ── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-logo" href="index.html"><span class="logo-mark" data-icon="compass"></span>Travel Planner <span>Greece</span></a>
+      <p data-i18n="footer_about">Δωρεάν εργαλείο για να οργανώνεις ταξίδια στην Ελλάδα: κόστος, διόδια, πλοία, καιρός και αξιοθέατα σε ένα σημείο.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_pages">Σελίδες</h4>
+      <a href="index.html#planner" data-i18n="nav_planner">Πλάνο Διαδρομής</a>
+      <a href="index.html#guide" data-i18n="nav_guide">Οδηγός Προορισμού</a>
+      <a href="privacy.html" data-i18n="footer_privacy">Πολιτική Απορρήτου</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_data">Δεδομένα</h4>
+      <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="footer_copy">© 2026 Travel Planner Greece · Τα δεδομένα διοδίων είναι εκτιμήσεις βάσει επίσημων τιμοκαταλόγων.</p>
+  </div>
+</footer>
 <script src="ferries.js"></script>
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -51,7 +51,7 @@
   }
   </script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" sizes="30px" href="business-trip.png">
 </head>
@@ -65,7 +65,7 @@
 <!-- ── Navbar ── -->
 <nav class="navbar">
   <div class="nav-inner">
-    <div class="nav-logo">Travel Planner <span>Greece</span></div>
+    <a class="nav-logo" href="#"><span class="logo-mark" data-icon="compass"></span>Travel Planner <span>Greece</span></a>
     <div class="nav-links" id="navLinks">
       <a href="#" data-i18n="nav_home">Αρχή</a>
       <a href="#planner" onclick="event.preventDefault();document.getElementById('planner').scrollIntoView({behavior:'smooth'})" data-i18n="nav_planner">Πλάνο Διαδρομής</a>
@@ -74,7 +74,7 @@
     </div>
     <div style="display:flex;align-items:center;gap:10px;">
       <button class="lang-btn" id="langBtn">EN</button>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span data-icon="menu"></span></button>
       <button class="nav-cta" onclick="document.querySelector('.card').scrollIntoView({behavior:'smooth'})" data-i18n="nav_cta">Ξεκίνα →</button>
     </div>
   </div>
@@ -101,131 +101,158 @@
 
   <div class="card">
 
-    <!-- Διαδρομή -->
-    <div class="form-section-title" data-i18n="form_route">Διαδρομή</div>
-    <div class="igc">
+    <!-- 1. Διαδρομή -->
+    <div class="step-head"><span class="step-num">1</span><span data-i18n="form_route">Διαδρομή</span></div>
+    <div class="igc route-group">
       <div class="igc-row">
-        <span class="igc-icon">📍</span>
+        <span class="igc-icon route-dot route-start"></span>
         <div class="igc-field">
           <span class="igc-label" data-i18n="form_from">Από</span>
-          <input class="igc-input place-input" id="origin" type="text" placeholder="Πόλη εκκίνησης..." data-i18n-placeholder="from_ph">
+          <input class="igc-input place-input" id="origin" type="text" autocomplete="off" placeholder="Πόλη εκκίνησης..." data-i18n-placeholder="from_ph">
           <div class="autocomplete-list"></div>
         </div>
       </div>
       <div id="stopsContainer"></div>
       <div class="igc-sep"></div>
       <div class="igc-row">
-        <span class="igc-icon">🏁</span>
+        <span class="igc-icon route-end" data-icon="pin"></span>
         <div class="igc-field">
           <span class="igc-label" data-i18n="form_to">Προς</span>
-          <input class="igc-input place-input" id="destination" type="text" placeholder="Τελικός προορισμός..." data-i18n-placeholder="to_ph">
+          <input class="igc-input place-input" id="destination" type="text" autocomplete="off" placeholder="Τελικός προορισμός..." data-i18n-placeholder="to_ph">
           <div class="autocomplete-list"></div>
         </div>
       </div>
+      <button class="swap-btn" id="swapBtn" type="button" title="Αντιστροφή διαδρομής" aria-label="Αντιστροφή διαδρομής"><span data-icon="swap"></span></button>
     </div>
-    <button class="add-stop-btn" id="addStopBtn" type="button" data-i18n="form_add_stop">
-      + Προσθήκη ενδιάμεσης στάσης
+    <button class="add-stop-btn" id="addStopBtn" type="button">
+      <span data-icon="plus"></span><span data-i18n="form_add_stop">Προσθήκη στάσης</span>
     </button>
 
-    <!-- Ημερομηνίες -->
-    <div class="form-section-title" style="margin-top:20px;" data-i18n="form_dates">Ημερομηνίες</div>
+    <!-- 2. Ημερομηνίες -->
+    <div class="step-head"><span class="step-num">2</span><span data-i18n="form_dates">Ημερομηνίες</span></div>
     <div class="igc">
       <div class="igc-half">
-        <div class="igc-row">
-          <span class="igc-icon">📅</span>
-          <div class="igc-field">
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="calendar"></span>
+          <span class="igc-field">
             <span class="igc-label" data-i18n="form_depart">Αναχώρηση</span>
             <input class="igc-input" type="date" id="dateFrom">
-          </div>
-        </div>
-        <div class="igc-row">
-          <span class="igc-icon">🗓️</span>
-          <div class="igc-field">
+          </span>
+        </label>
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="calendarCheck"></span>
+          <span class="igc-field">
             <span class="igc-label" data-i18n="form_return">Επιστροφή</span>
             <input class="igc-input" type="date" id="dateTo">
-          </div>
-        </div>
+          </span>
+        </label>
       </div>
+      <div class="igc-sep igc-sep-full"></div>
+      <label class="igc-row switch-row">
+        <span class="igc-icon" data-icon="repeat"></span>
+        <span class="igc-field">
+          <span class="switch-title" data-i18n="form_round">Πήγαινε-έλα</span>
+          <span class="switch-sub" data-i18n="form_round_sub">Μετράει και τη διαδρομή της επιστροφής στο κόστος</span>
+        </span>
+        <input type="checkbox" id="roundTrip" class="switch">
+      </label>
     </div>
 
-    <label class="round-trip">
-      <input type="checkbox" id="roundTrip">
-      <span data-i18n="form_round">Με επιστροφή (μετράει πήγαινε-έλα στο κόστος)</span>
-    </label>
-
-    <!-- Ρυθμίσεις -->
-    <div class="form-section-title" style="margin-top:20px;" data-i18n="form_settings">Ρυθμίσεις</div>
+    <!-- 3. Όχημα & κόστη -->
+    <div class="step-head"><span class="step-num">3</span><span data-i18n="form_settings">Όχημα &amp; κόστη</span></div>
+    <input type="hidden" id="vehicleType" value="1.0">
+    <div class="vehicle-picker" id="vehiclePicker" role="radiogroup">
+      <button type="button" class="vehicle-opt" data-value="1.0" role="radio"><span data-icon="car"></span><span data-i18n="v_car">Αυτοκίνητο</span></button>
+      <button type="button" class="vehicle-opt" data-value="0.5" role="radio"><span data-icon="bike"></span><span data-i18n="v_moto">Μοτοσυκλέτα</span></button>
+      <button type="button" class="vehicle-opt" data-value="1.4" role="radio"><span data-icon="trailer"></span><span data-i18n="v_trailer">Με ρυμουλκό</span></button>
+      <button type="button" class="vehicle-opt" data-value="2.0" role="radio"><span data-icon="truck"></span><span data-i18n="v_truck">Φορτηγό</span></button>
+    </div>
     <div class="igc">
-      <div class="igc-half">
-        <div class="igc-row">
-          <span class="igc-icon">🚗</span>
-          <div class="igc-field">
-            <span class="igc-label" data-i18n="form_vehicle">Τύπος οχήματος</span>
-            <select class="igc-input" id="vehicleType">
-              <option value="1.0" data-i18n="v_car">Αυτοκίνητο</option>
-              <option value="0.5" data-i18n="v_moto">Μοτοσυκλέτα</option>
-              <option value="1.4" data-i18n="v_trailer">Αυτοκίνητο με ρυμουλκό</option>
-              <option value="2.0" data-i18n="v_truck">Φορτηγό</option>
-            </select>
-          </div>
-        </div>
-        <div class="igc-row">
-          <span class="igc-icon">👥</span>
-          <div class="igc-field">
+      <div class="igc-third">
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="fuel"></span>
+          <span class="igc-field">
+            <span class="igc-label" data-i18n="form_fuel_cons">Κατανάλωση</span>
+            <span class="input-unit">
+              <input class="igc-input" id="fuelConsumption" type="number" step="0.1" min="0" inputmode="decimal" placeholder="π.χ. 7" data-i18n-placeholder="fuel_cons_ph">
+              <span class="unit">L/100km</span>
+            </span>
+          </span>
+        </label>
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="euro"></span>
+          <span class="igc-field">
+            <span class="igc-label" data-i18n="form_fuel_price">Τιμή καυσίμου</span>
+            <span class="input-unit">
+              <input class="igc-input" id="fuelPrice" type="number" step="0.01" min="0" inputmode="decimal" placeholder="π.χ. 1.95" data-i18n-placeholder="fuel_price_ph">
+              <span class="unit">€/L</span>
+            </span>
+          </span>
+        </label>
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="users"></span>
+          <span class="igc-field">
             <span class="igc-label" data-i18n="form_people">Άτομα</span>
-            <input class="igc-input" id="people" type="number" min="1" placeholder="π.χ. 2" data-i18n-placeholder="people_ph">
-          </div>
-        </div>
-      </div>
-      <div class="igc-sep"></div>
-      <div class="igc-half">
-        <div class="igc-row">
-          <span class="igc-icon">⛽</span>
-          <div class="igc-field">
-            <span class="igc-label" data-i18n="form_fuel_cons">Κατανάλωση (L/100km)</span>
-            <input class="igc-input" id="fuelConsumption" type="number" step="0.1" min="0" placeholder="π.χ. 7" data-i18n-placeholder="fuel_cons_ph">
-          </div>
-        </div>
-        <div class="igc-row">
-          <span class="igc-icon">💰</span>
-          <div class="igc-field">
-            <span class="igc-label" data-i18n="form_fuel_price">Τιμή βενζίνης (€/L)</span>
-            <input class="igc-input" id="fuelPrice" type="number" step="0.01" min="0" placeholder="π.χ. 1.95" data-i18n-placeholder="fuel_price_ph">
-          </div>
-        </div>
-      </div>
-      <div class="igc-sep"></div>
-      <div class="igc-half">
-        <div class="igc-row">
-          <span class="igc-icon">🍽️</span>
-          <div class="igc-field">
-            <span class="igc-label" data-i18n="form_food_lbl">Φαγητό/άτομο/στάση (€)</span>
-            <input class="igc-input" id="foodPerStop" type="number" step="1" min="0" placeholder="π.χ. 12" data-i18n-placeholder="food_ph">
-          </div>
-        </div>
-        <div class="igc-row">
-          <span class="igc-icon">🎟️</span>
-          <div class="igc-field">
-            <span class="igc-label" data-i18n="form_entry_lbl">Είσοδοι/άτομο/στάση (€)</span>
-            <input class="igc-input" id="entryPerStop" type="number" step="1" min="0" placeholder="π.χ. 5" data-i18n-placeholder="entry_ph">
-          </div>
-        </div>
-      </div>
-      <div class="igc-sep"></div>
-      <div class="igc-row">
-        <span class="igc-icon">📝</span>
-        <div class="igc-field">
-          <span class="igc-label" data-i18n="form_notes">Σημειώσεις</span>
-          <input class="igc-input" id="notes" type="text" placeholder="Προσωπικές σημειώσεις..." data-i18n-placeholder="notes_ph">
-        </div>
+            <span class="input-unit">
+              <input class="igc-input" id="people" type="number" min="1" inputmode="numeric" placeholder="π.χ. 2" data-i18n-placeholder="people_ph">
+              
+            </span>
+          </span>
+        </label>
       </div>
     </div>
+
+    <details class="more-opts" id="moreOpts">
+      <summary>
+        <span data-icon="sliders"></span>
+        <span data-i18n="form_more">Επιπλέον κόστη &amp; σημειώσεις</span>
+        <span class="opt-tag" data-i18n="form_optional">προαιρετικά</span>
+        <span class="more-chevron" data-icon="chevronDown"></span>
+      </summary>
+      <div class="igc">
+        <div class="igc-half">
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="utensils"></span>
+          <span class="igc-field">
+            <span class="igc-label" data-i18n="form_food_lbl">Φαγητό ανά άτομο &amp; στάση</span>
+            <span class="input-unit">
+              <input class="igc-input" id="foodPerStop" type="number" step="1" min="0" inputmode="numeric" placeholder="π.χ. 12" data-i18n-placeholder="food_ph">
+              <span class="unit">€</span>
+            </span>
+          </span>
+        </label>
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="ticket"></span>
+          <span class="igc-field">
+            <span class="igc-label" data-i18n="form_entry_lbl">Είσοδοι ανά άτομο &amp; στάση</span>
+            <span class="input-unit">
+              <input class="igc-input" id="entryPerStop" type="number" step="1" min="0" inputmode="numeric" placeholder="π.χ. 5" data-i18n-placeholder="entry_ph">
+              <span class="unit">€</span>
+            </span>
+          </span>
+        </label>
+        </div>
+        <div class="igc-sep igc-sep-full"></div>
+        <label class="igc-row">
+          <span class="igc-icon" data-icon="pencil"></span>
+          <span class="igc-field">
+            <span class="igc-label" data-i18n="form_notes">Σημειώσεις</span>
+            <input class="igc-input" id="notes" type="text" placeholder="Προσωπικές σημειώσεις..." data-i18n-placeholder="notes_ph">
+          </span>
+        </label>
+      </div>
+    </details>
 
     <div id="errorBox"></div>
 
-    <button class="search-btn" id="searchBtn" type="button" data-i18n="search_btn">
-      🔍 Υπολογισμός Διαδρομής
+    <button class="search-btn" id="searchBtn" type="button">
+      <span data-icon="search"></span><span data-i18n="search_btn">Υπολογισμός Διαδρομής</span>
     </button>
+    <ul class="trust-row">
+      <li><span data-icon="check"></span><span data-i18n="trust_free">Δωρεάν</span></li>
+      <li><span data-icon="check"></span><span data-i18n="trust_signup">Χωρίς εγγραφή</span></li>
+      <li><span data-icon="check"></span><span data-i18n="trust_ferries">Διόδια &amp; πλοία</span></li>
+    </ul>
   </div>
 
   <!-- Results -->
@@ -234,22 +261,19 @@
     <div class="results-header">
       <h2 id="routeTitle">Πλάνο Ταξιδιού</h2>
       <div class="trip-meta">
-        <div class="meta-chip">📅 <span id="metaDates">–</span></div>
-        <div class="meta-chip">👥 <span id="metaPeople">–</span></div>
-        <div class="meta-chip"><span id="metaVehicleIcon">🚗</span> <span id="metaVehicle">–</span></div>
-        <div class="meta-chip">📝 <span id="metaNotes">–</span></div>
+        <div class="meta-chip"><span data-icon="calendar"></span><span id="metaDates">–</span></div>
+        <div class="meta-chip"><span data-icon="users"></span><span id="metaPeople">–</span></div>
+        <div class="meta-chip"><span id="metaVehicleIcon" data-icon="car"></span><span id="metaVehicle">–</span></div>
+        <div class="meta-chip"><span data-icon="pencil"></span><span id="metaNotes">–</span></div>
       </div>
     </div>
 
-    <div style="margin-bottom:16px;">
-      <a id="mapsLink" href="#" target="_blank" data-i18n="res_maps"
-         style="font-size:0.88rem; color:var(--blue); font-weight:600; text-decoration:none;">
-        🗺️ Άνοιγμα στο Google Maps ↗
-      </a>
-      <button class="share-btn" id="shareBtn" type="button" data-i18n="share_btn">🔗 Κοινοποίηση</button>
+    <div class="results-actions">
+      <a id="mapsLink" class="maps-link" href="#" target="_blank" rel="noopener"><span data-icon="map"></span><span data-i18n="res_maps">Άνοιγμα στο Google Maps ↗</span></a>
+      <button class="share-btn" id="shareBtn" type="button"><span data-icon="link"></span><span id="shareBtnText" data-i18n="share_btn">Κοινοποίηση</span></button>
     </div>
 
-    <p class="official-note" data-i18n="res_official_note">ℹ️ Τα στοιχεία είναι κατά προσέγγιση. Για σιγουριά, έλεγξε πριν από το ταξίδι τις επίσημες σελίδες, κυρίως των ακτοπλοϊκών εταιρειών για δρομολόγια και τιμές.</p>
+    <p class="official-note"><span data-icon="info"></span><span data-i18n="res_official_note">Τα στοιχεία είναι κατά προσέγγιση. Για σιγουριά, έλεγξε πριν από το ταξίδι τις επίσημες σελίδες, κυρίως των ακτοπλοϊκών εταιρειών για δρομολόγια και τιμές.</span></p>
 
     <p class="round-trip-note" id="roundTripNote" style="display:none;"></p>
 
@@ -277,7 +301,7 @@
     <div class="leg-card toll-card" id="tollCard">
       <div class="leg-head" onclick="toggleTollCard()">
         <div>
-          <h3 data-i18n="res_tolls_h">🛣️ Διόδια</h3>
+          <h3><span data-icon="route"></span><span data-i18n="res_tolls_h">Διόδια</span></h3>
           <p><span data-i18n="res_tolls_sub">Επίλεξε αυτοκινητόδρομους που θα περάσεις · </span><span id="tollSumInline">0.00€</span></p>
         </div>
         <div id="tollCardIcon">▾</div>
@@ -294,23 +318,50 @@
     <div id="legs"></div>
 
     <div class="pdf-section">
-      <div class="pdf-note" data-i18n="res_pdf_note">
-        💡 Τα κόστη είναι εκτιμήσεις βάσει των επιλογών σου.
-      </div>
-      <button class="pdf-btn" id="pdfBtn" type="button" data-i18n="res_pdf_btn">
-        📄 Αποθήκευση ως PDF
+      <div class="pdf-note"><span data-icon="bulb"></span><span data-i18n="res_pdf_note">Τα κόστη είναι εκτιμήσεις βάσει των επιλογών σου.</span></div>
+      <button class="pdf-btn" id="pdfBtn" type="button">
+        <span data-icon="fileDown"></span><span data-i18n="res_pdf_btn">Αποθήκευση ως PDF</span>
       </button>
     </div>
 
   </div>
 
+  <!-- ── Features ── -->
+  <section class="features">
+    <div class="form-section-title" data-i18n="feat_label">Τι περιλαμβάνει</div>
+    <h2 class="section-heading" data-i18n="feat_heading">Όλο το ταξίδι σε ένα πλάνο</h2>
+    <p class="section-sub" data-i18n="feat_sub">Από την πρώτη στάση μέχρι το νησί, βλέπεις τι θα κοστίσει και τι θα συναντήσεις στον δρόμο.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-icon" data-icon="fuel"></span>
+        <h3 data-i18n="feat_fuel_t">Βενζίνη &amp; διόδια</h3>
+        <p data-i18n="feat_fuel_d">Υπολογίζει το κόστος καυσίμου και τα διόδια στους αυτοκινητόδρομους της διαδρομής σου.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" data-icon="ship"></span>
+        <h3 data-i18n="feat_ship_t">Πλοία για τα νησιά</h3>
+        <p data-i18n="feat_ship_d">Βρίσκει ακτοπλοϊκές γραμμές και συγκρίνει τους τρόπους να φτάσεις στο νησί.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" data-icon="cloudSun"></span>
+        <h3 data-i18n="feat_weather_t">Καιρός στη διαδρομή</h3>
+        <p data-i18n="feat_weather_d">Δείχνει την πρόγνωση για κάθε στάση την ημέρα που ταξιδεύεις.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon" data-icon="landmark"></span>
+        <h3 data-i18n="feat_guide_t">Αξιοθέατα &amp; πρόγραμμα</h3>
+        <p data-i18n="feat_guide_d">Προτείνει αξιοθέατα, φαγητό και πρόγραμμα ανά ημέρα για τον προορισμό σου.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Destination Guide ── -->
-  <div id="guide" style="margin-top:64px; padding-top:56px; border-top:1px solid var(--border);">
+  <div id="guide" class="guide-section">
 
     <div style="margin-bottom:28px;">
       <div class="form-section-title" data-i18n="guide_label">Οδηγός Προορισμού</div>
-      <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--navy);margin:6px 0 10px;letter-spacing:-0.5px;" data-i18n="guide_heading">Τι να κάνεις στον προορισμό σου</h2>
-      <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.7;max-width:540px;" data-i18n="guide_desc">Βάλε τον προορισμό, τις μέρες σου και τα ενδιαφέροντά σου. Σου φτιάχνουμε πρόγραμμα με αξιοθέατα, εστιατόρια και δραστηριότητες.</p>
+      <h2 class="section-heading" data-i18n="guide_heading">Τι να κάνεις στον προορισμό σου</h2>
+      <p class="section-sub" data-i18n="guide_desc">Βάλε τον προορισμό, τις μέρες σου και τα ενδιαφέροντά σου. Σου φτιάχνουμε πρόγραμμα με αξιοθέατα, εστιατόρια και δραστηριότητες.</p>
     </div>
 
     <div class="card">
@@ -318,7 +369,7 @@
 
       <div class="igc" style="margin-bottom:16px;">
         <div class="igc-row">
-          <span class="igc-icon">📍</span>
+          <span class="igc-icon" data-icon="pin"></span>
           <div class="igc-field">
             <span class="igc-label" data-i18n="guide_dest">Προορισμός</span>
             <input class="igc-input place-input" id="guideDestination" type="text" placeholder="π.χ. Αθήνα, Θεσσαλονίκη, Ρόδος..." data-i18n-placeholder="guide_dest_ph">
@@ -329,7 +380,7 @@
 
       <div class="igc" style="margin-bottom:20px;">
         <div class="igc-row">
-          <span class="igc-icon">📅</span>
+          <span class="igc-icon" data-icon="calendar"></span>
           <div class="igc-field">
             <span class="igc-label" data-i18n="guide_days">Ημέρες παραμονής</span>
             <input class="igc-input" id="guideDays" type="number" min="1" max="14" placeholder="π.χ. 3" data-i18n-placeholder="guide_days_ph">
@@ -341,53 +392,73 @@
       <div class="interest-pills">
         <label class="interest-pill">
           <input type="checkbox" value="catering.restaurant,catering.cafe" name="interest" checked>
-          <span data-i18n="p_food">🍽️ Φαγητό</span>
+          <span><i data-icon="utensils"></i><b data-i18n="p_food">Φαγητό</b></span>
         </label>
         <label class="interest-pill">
           <input type="checkbox" value="tourism.attraction,tourism.sights,entertainment.museum" name="interest" checked>
-          <span data-i18n="p_sights">🏛️ Αξιοθέατα</span>
+          <span><i data-icon="landmark"></i><b data-i18n="p_sights">Αξιοθέατα</b></span>
         </label>
         <label class="interest-pill">
           <input type="checkbox" value="leisure.park,natural" name="interest">
-          <span data-i18n="p_nature">🌿 Φύση</span>
+          <span><i data-icon="leaf"></i><b data-i18n="p_nature">Φύση</b></span>
         </label>
         <label class="interest-pill">
           <input type="checkbox" value="adult.nightclub,catering.bar" name="interest">
-          <span data-i18n="p_night">🎉 Νυχτερινή ζωή</span>
+          <span><i data-icon="glass"></i><b data-i18n="p_night">Νυχτερινή ζωή</b></span>
         </label>
         <label class="interest-pill">
           <input type="checkbox" value="commercial.shopping_mall,commercial" name="interest">
-          <span data-i18n="p_shop">🛍️ Ψώνια</span>
+          <span><i data-icon="bag"></i><b data-i18n="p_shop">Ψώνια</b></span>
         </label>
         <label class="interest-pill">
           <input type="checkbox" value="beach,natural.water" name="interest">
-          <span data-i18n="p_beach">🏖️ Παραλία</span>
+          <span><i data-icon="umbrella"></i><b data-i18n="p_beach">Παραλία</b></span>
         </label>
       </div>
 
       <div id="guideErrorBox"></div>
 
-      <button class="search-btn" id="guideSearchBtn" type="button" style="margin-top:20px;" data-i18n="guide_btn">
-        🗺️ Δημιουργία Προγράμματος
+      <button class="search-btn" id="guideSearchBtn" type="button" style="margin-top:20px;">
+        <span data-icon="map"></span><span data-i18n="guide_btn">Δημιουργία Προγράμματος</span>
       </button>
     </div>
 
     <div id="guideResults" style="display:none; margin-top:32px;">
-      <h2 id="guideResultsTitle" style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--navy);margin-bottom:20px;">Πρόγραμμα</h2>
+      <h2 id="guideResultsTitle" style="font-family:var(--font-heading);font-weight:700;letter-spacing:-0.5px;font-size:1.6rem;color:var(--navy);margin-bottom:20px;">Πρόγραμμα</h2>
       <div id="guideDayCards"></div>
     </div>
 
   </div>
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <p data-i18n="footer_copy">© 2026 Travel Planner Greece · Τα δεδομένα διοδίων είναι εκτιμήσεις βάσει επίσημων τιμοκαταλόγων.</p>
-    <p><a href="privacy.html" data-i18n="footer_privacy">Πολιτική Απορρήτου</a></p>
-  </footer>
-
 </div>
 
+<!-- ── Footer ── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#"><span class="logo-mark" data-icon="compass"></span>Travel Planner <span>Greece</span></a>
+      <p data-i18n="footer_about">Δωρεάν εργαλείο για να οργανώνεις ταξίδια στην Ελλάδα: κόστος, διόδια, πλοία, καιρός και αξιοθέατα σε ένα σημείο.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_pages">Σελίδες</h4>
+      <a href="#planner" data-i18n="nav_planner">Πλάνο Διαδρομής</a>
+      <a href="#guide" data-i18n="nav_guide">Οδηγός Προορισμού</a>
+      <a href="privacy.html" data-i18n="footer_privacy">Πολιτική Απορρήτου</a>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer_data">Δεδομένα</h4>
+      <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a>
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-i18n="footer_copy">© 2026 Travel Planner Greece · Τα δεδομένα διοδίων είναι εκτιμήσεις βάσει επίσημων τιμοκαταλόγων.</p>
+  </div>
+</footer>
+
 <script src="ferries.js"></script>
+<script src="icons.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
